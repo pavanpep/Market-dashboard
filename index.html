@@ -1,59 +1,104 @@
-<!-- TradingView Widget BEGIN -->
-<div class="tradingview-widget-container">
-  <div class="tradingview-widget-container__widget"></div>
-  <div class="tradingview-widget-copyright">
-    <a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">
-      <span class="blue-text">Track all markets on TradingView</span>
-    </a>
-  </div>
-  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
-  {
-  "colorTheme": "dark",
-  "dateRange": "1D",
-  "showChart": true,
-  "locale": "in",
-  "largeChartUrl": "",
-  "isTransparent": false,
-  "showSymbolLogo": true,
-  "showFloatingTooltip": false,
-  "width": "100%",
-  "height": "650",
-  "tabs": [
-    {
-      "title": "Benchmarks",
-      "symbols": [
-        { "s": "NSE:NIFTY", "d": "Nifty 50" },
-        { "s": "BSE:SENSEX", "d": "Sensex" },
-        { "s": "BSE:SNSX50", "d": "BSE Sensex 50" },
-        { "s": "TVC:VIX", "d": "CBOE VIX (Global)" },
-        { "s": "BSE:BANK", "d": "BSE Bankex" }
-      ],
-      "originalTitle": "Benchmarks"
-    },
-    {
-      "title": "BSE Sectors",
-      "symbols": [
-        { "s": "BSE:BANK", "d": "BSE Bankex" },
-        { "s": "BSE:IT", "d": "BSE IT" },
-        { "s": "BSE:AUTO", "d": "BSE Auto" },
-        { "s": "BSE:HC", "d": "BSE Healthcare" },
-        { "s": "BSE:FMCG", "d": "BSE FMCG" },
-        { "s": "BSE:METAL", "d": "BSE Metal" },
-        { "s": "BSE:OILGAS", "d": "BSE Oil & Gas" },
-        { "s": "BSE:ENERGY", "d": "BSE Energy" },
-        { "s": "BSE:POWER", "d": "BSE Power" },
-        { "s": "BSE:REALTY", "d": "BSE Realty" },
-        { "s": "BSE:CG", "d": "BSE Capital Goods" },
-        { "s": "BSE:CD", "d": "BSE Consumer Durables" },
-        { "s": "BSE:TECK", "d": "BSE TECk" },
-        { "s": "BSE:TELCOM", "d": "BSE Telecom" },
-        { "s": "BSE:INDSTR", "d": "BSE Industrials" },
-        { "s": "BSE:CONDIS", "d": "BSE Consumer Discretionary" }
-      ],
-      "originalTitle": "BSE Sectors"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markets Overview</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: #131722;
     }
-  ]
-}
-  </script>
-</div>
-<!-- TradingView Widget END -->
+    .tradingview-widget-container {
+      width: 100%;
+      min-height: 100dvh;
+    }
+  </style>
+</head>
+<body>
+  <!-- TradingView Widget BEGIN -->
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+    {
+      "colorTheme": "dark",
+      "dateRange": "1D",
+      "showChart": true,
+      "locale": "in",
+      "isTransparent": true,
+      "showSymbolLogo": true,
+      "width": "100%",
+      "height": "900",
+      "tabs": [
+        {
+          "title": "Benchmarks",
+          "symbols": [
+            { "s": "NSE:NIFTY", "d": "Nifty 50" },
+            { "s": "BSE:SENSEX", "d": "Sensex" },
+            { "s": "BSE:SNSX50", "d": "BSE Sensex 50" },
+            { "s": "BSE:SNXN30", "d": "BSE Sensex Next 30" },
+            { "s": "BSE:BANK", "d": "BSE Bankex" },
+            { "s": "TVC:VIX", "d": "CBOE VIX (Global)" },
+            { "s": "NSE:INDIAVIX", "d": "India VIX" }
+          ],
+          "originalTitle": "Benchmarks"
+        },
+        {
+          "title": "BSE Sectors",
+          "symbols": [
+            { "s": "BSE:BANK", "d": "BSE Bankex" },
+            { "s": "BSE:INSLDR", "d": "BSE Sector Leaders" },
+            { "s": "BSE:BSESER", "d": "BSE Services" },
+            { "s": "BSE:IT", "d": "BSE IT" },
+            { "s": "BSE:AUTO", "d": "BSE Auto" },
+            { "s": "BSE:HC", "d": "BSE Healthcare" },
+            { "s": "BSE:FMCG", "d": "BSE FMCG" },
+            { "s": "BSE:METAL", "d": "BSE Metal" },
+            { "s": "BSE:OILGAS", "d": "BSE Oil & Gas" },
+            { "s": "BSE:ENERGY", "d": "BSE Energy" },
+            { "s": "BSE:POWER", "d": "BSE Power" },
+            { "s": "BSE:REALTY", "d": "BSE Realty" },
+            { "s": "BSE:CG", "d": "BSE Capital Goods" },
+            { "s": "BSE:CD", "d": "BSE Consumer Durables" },
+            { "s": "BSE:TECK", "d": "BSE TECk" },
+            { "s": "BSE:TELCOM", "d": "BSE Telecom" },
+            { "s": "BSE:INDSTR", "d": "BSE Industrials" },
+            { "s": "BSE:CONDIS", "d": "BSE Consumer Discretionary" }
+          ],
+          "originalTitle": "BSE Sectors"
+        },
+        {
+          "title": "Global & NSE",
+          "symbols": [
+            { "s": "FOREXCOM:SPXUSD", "d": "S&P 500" },
+            { "s": "FOREXCOM:NSXUSD", "d": "US 100" },
+            { "s": "TVC:DJI", "d": "Dow Jones" },
+            { "s": "TVC:UKX", "d": "FTSE 100" },
+            { "s": "NSE:BANKNIFTY", "d": "Bank Nifty" },
+            { "s": "NSE:CNXIT", "d": "Nifty IT" },
+            { "s": "NSE:CNXAUTO", "d": "Nifty Auto" },
+            { "s": "NSE:CNXPHARMA", "d": "Nifty Pharma" }
+          ],
+          "originalTitle": "Global & NSE"
+        },
+        {
+          "title": "Gold, FX & Bonds",
+          "symbols": [
+            { "s": "MCX:GOLD1!", "d": "Gold MCX" },
+            { "s": "OANDA:XAUUSD", "d": "Gold Spot (USD)" },
+            { "s": "TVC:GOLD", "d": "Gold Global" },
+            { "s": "TVC:DXY", "d": "Dollar Index" },
+            { "s": "FX_IDC:USDINR", "d": "USD / INR" },
+            { "s": "TVC:US10Y", "d": "US 10Y Bond Yield" }
+          ],
+          "originalTitle": "Gold, FX & Bonds"
+        }
+      ]
+    }
+    </script>
+  </div>
+  <!-- TradingView Widget END -->
+</body>
+</html>
