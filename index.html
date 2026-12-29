@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Market Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .header .subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .ticker-wrap {
+      margin-bottom: 16px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-wide {
+      grid-column: 1 / -1;
+    }
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .widget-box {
+      width: 100%;
+      height: 400px;
+    }
+    .widget-box.tall {
+      height: 460px;
+    }
+    @media (max-width: 768px) {
+      .widget-box { height: 360px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <h1>Live Market Dashboard</h1>
+      <div class="subtitle">Indices • Sector Watch • Forex • Commodities • Volatility</div>
+    </div>
+    <div class="subtitle" id="clock"></div>
+  </div>
+
+  <!-- 1. Top Ticker Tape -->
+  <div class="ticker-wrap">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+      {
+        "symbols": [
+          { "proName": "NSE:NIFTY", "title": "NIFTY 50" },
+          { "proName": "BSE:SENSEX", "title": "SENSEX" },
+          { "proName": "NSE:BANKNIFTY", "title": "BANK NIFTY" },
+          { "proName": "NSE:INDIAVIX", "title": "INDIA VIX" },
+          { "proName": "FX_IDC:USDINR", "title": "USD/INR" },
+          { "proName": "TVC:GOLD", "title": "Gold" },
+          { "proName": "TVC:UKOIL", "title": "Brent Crude" },
+          { "proName": "SP:SPX", "title": "S&P 500" }
+        ],
+        "showSymbolLogo": true,
+        "isTransparent": false,
+        "displayMode": "adaptive",
+        "colorTheme": "dark",
+        "locale": "in"
+      }
+      </script>
+    </div>
+  </div>
+
+  <!-- 2. Main Dashboard Grid -->
+  <div class="grid">
+
+    <!-- Market Overview (Multi-Tab) -->
+    <div class="card">
+      <div class="card-title">Market Overview</div>
+      <div class="widget-box tall">
+        <div class="tradingview-widget-container" style="height:100%;width:100%">
+          <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+          {
+            "colorTheme": "dark",
+            "dateRange": "12M",
+            "showChart": true,
+            "locale": "in",
+            "width": "100%",
+            "height": "100%",
+            "isTransparent": true,
+            "showSymbolLogo": true,
+            "tabs": [
+              {
+                "title": "India",
+                "symbols": [
+                  { "s": "NSE:NIFTY", "d": "Nifty 50" },
+                  { "s": "BSE:SENSEX", "d": "Sensex" },
+                  { "s": "NSE:BANKNIFTY", "d": "Bank Nifty" },
+                  { "s": "NSE:CNXIT", "d": "Nifty IT" },
+                  { "s": "NSE:INDIAVIX", "d": "India VIX" }
+                ]
+              },
+              {
+                "title": "Global",
+                "symbols": [
+                  { "s": "SP:SPX", "d": "S&P 500" },
+                  { "s": "NASDAQ:IXIC", "d": "Nasdaq" },
+                  { "s": "TVC:DJI", "d": "Dow Jones" },
+                  { "s": "TVC:NI225", "d": "Nikkei 225" }
+                ]
+              },
+              {
+                "title": "Macro",
+                "symbols": [
+                  { "s": "FX_IDC:USDINR", "d": "USD / INR" },
+                  { "s": "TVC:DXY", "d": "US Dollar Index" },
+                  { "s": "TVC:GOLD", "d": "Gold" },
+                  { "s": "TVC:UKOIL", "d": "Brent Crude" },
+                  { "s": "TVC:US10Y", "d": "US 10Y Yield" }
+                ]
+              }
+            ]
+          }
+          </script>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Interactive Chart (Nifty 50 default) -->
+    <div class="card">
+      <div class="card-title">Live Chart (Search any NSE/BSE symbol)</div>
+      <div class="widget-box tall">
+        <div class="tradingview-widget-container" style="height:100%;width:100%">
+          <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+          {
+            "autosize": true,
+            "symbol": "NSE:NIFTY",
+            "interval": "15",
+            "timezone": "Asia/Kolkata",
+            "theme": "dark",
+            "style": "1",
+            "locale": "in",
+            "allow_symbol_change": true,
+            "calendar": false,
+            "support_host": "https://www.tradingview.com"
+          }
+          </script>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technical Sentiment Gauge (Nifty 50) -->
+    <div class="card">
+      <div class="card-title">Technical Rating — Nifty 50</div>
+      <div class="widget-box">
+        <div class="tradingview-widget-container" style="height:100%;width:100%">
+          <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+          {
+            "interval": "1D",
+            "width": "100%",
+            "isTransparent": true,
+            "height": "100%",
+            "symbol": "NSE:NIFTY",
+            "showIntervalTabs": true,
+            "displayMode": "single",
+            "locale": "in",
+            "colorTheme": "dark"
+          }
+          </script>
+        </div>
+      </div>
+    </div>
+
+    <!-- Economic Calendar -->
+    <div class="card">
+      <div class="card-title">Economic Events Calendar</div>
+      <div class="widget-box">
+        <div class="tradingview-widget-container" style="height:100%;width:100%">
+          <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+          {
+            "colorTheme": "dark",
+            "isTransparent": true,
+            "width": "100%",
+            "height": "100%",
+            "locale": "in",
+            "importanceFilter": "0,1",
+            "countryFilter": "in,us,eu"
+          }
+          </script>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const options = {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      };
+      document.getElementById("clock").textContent = now.toLocaleString("en-IN", options) + " IST";
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
