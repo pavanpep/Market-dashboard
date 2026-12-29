@@ -11,6 +11,7 @@
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
+      --accent: #38bdf8;
     }
     * {
       box-sizing: border-box;
@@ -46,6 +47,47 @@
       overflow: hidden;
       border: 1px solid var(--border);
     }
+    .pcr-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .pcr-info {
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .pcr-info span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .pcr-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pcr-btn {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: var(--accent);
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+    .pcr-btn.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -58,9 +100,6 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-    }
-    .card-wide {
-      grid-column: 1 / -1;
     }
     .card-title {
       font-size: 0.85rem;
@@ -75,11 +114,15 @@
       width: 100%;
       height: 400px;
     }
+    .widget-box.all-markets {
+      height: 1320px;
+    }
     .widget-box.tall {
       height: 460px;
     }
     @media (max-width: 768px) {
       .widget-box { height: 360px; }
+      .widget-box.all-markets { height: 1300px; }
     }
   </style>
 </head>
@@ -88,7 +131,7 @@
   <div class="header">
     <div>
       <h1>Live Market Dashboard</h1>
-      <div class="subtitle">Indices • Sector Watch • Forex • Commodities • Volatility</div>
+      <div class="subtitle">Indices • All Sectors • Gold MCX & Global • DXY • USD/INR • US Bonds • PCR</div>
     </div>
     <div class="subtitle" id="clock"></div>
   </div>
@@ -105,9 +148,11 @@
           { "proName": "NSE:BANKNIFTY", "title": "BANK NIFTY" },
           { "proName": "NSE:INDIAVIX", "title": "INDIA VIX" },
           { "proName": "FX_IDC:USDINR", "title": "USD/INR" },
-          { "proName": "TVC:GOLD", "title": "Gold" },
-          { "proName": "TVC:UKOIL", "title": "Brent Crude" },
-          { "proName": "SP:SPX", "title": "S&P 500" }
+          { "proName": "TVC:DXY", "title": "DXY" },
+          { "proName": "TVC:US10Y", "title": "US 10Y" },
+          { "proName": "MCX:GOLD1!", "title": "Gold MCX" },
+          { "proName": "TVC:GOLD", "title": "Gold Global" },
+          { "proName": "TVC:UKOIL", "title": "Brent Crude" }
         ],
         "showSymbolLogo": true,
         "isTransparent": false,
@@ -119,13 +164,25 @@
     </div>
   </div>
 
-  <!-- 2. Main Dashboard Grid -->
+  <!-- 2. PCR Quick-Check Bar -->
+  <div class="pcr-bar">
+    <div class="pcr-info">
+      <strong>Nifty / Bank Nifty PCR (Put-Call Ratio)</strong>
+      <span>TradingView's free widget doesn't provide NSE PCR feeds — tap for live option chain PCR</span>
+    </div>
+    <div class="pcr-links">
+      <a class="pcr-btn" href="https://www.nseindia.com/option-chain" target="_blank" rel="noopener">NSE Option Chain</a>
+      <a class="pcr-btn secondary" href="https://web.sensibull.com/option-chain?tradingsymbol=NIFTY" target="_blank" rel="noopener">Sensibull PCR</a>
+    </div>
+  </div>
+
+  <!-- 3. Main Dashboard Grid -->
   <div class="grid">
 
-    <!-- Market Overview (Multi-Tab) -->
+    <!-- Market Overview (All in One Tab) -->
     <div class="card">
-      <div class="card-title">Market Overview</div>
-      <div class="widget-box tall">
+      <div class="card-title">All Markets, Indian Sectors, Bonds & Macro</div>
+      <div class="widget-box all-markets">
         <div class="tradingview-widget-container" style="height:100%;width:100%">
           <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
           <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
@@ -140,32 +197,35 @@
             "showSymbolLogo": true,
             "tabs": [
               {
-                "title": "India",
+                "title": "All Markets",
                 "symbols": [
                   { "s": "NSE:NIFTY", "d": "Nifty 50" },
                   { "s": "BSE:SENSEX", "d": "Sensex" },
-                  { "s": "NSE:BANKNIFTY", "d": "Bank Nifty" },
+                  { "s": "NSE:INDIAVIX", "d": "India VIX" },
+                  { "s": "NSE:BANKNIFTY", "d": "Nifty Bank" },
                   { "s": "NSE:CNXIT", "d": "Nifty IT" },
-                  { "s": "NSE:INDIAVIX", "d": "India VIX" }
-                ]
-              },
-              {
-                "title": "Global",
-                "symbols": [
+                  { "s": "NSE:CNXAUTO", "d": "Nifty Auto" },
+                  { "s": "NSE:CNXPHARMA", "d": "Nifty Pharma" },
+                  { "s": "NSE:CNXFMCG", "d": "Nifty FMCG" },
+                  { "s": "NSE:CNXMETAL", "d": "Nifty Metal" },
+                  { "s": "NSE:CNXREALTY", "d": "Nifty Realty" },
+                  { "s": "NSE:CNXENERGY", "d": "Nifty Energy" },
+                  { "s": "NSE:CNXINFRA", "d": "Nifty Infra" },
+                  { "s": "NSE:CNXMEDIA", "d": "Nifty Media" },
+                  { "s": "NSE:CNXPSUBANK", "d": "Nifty PSU Bank" },
+                  { "s": "NSE:CNXFINANCE", "d": "Nifty Fin Service" },
+                  { "s": "MCX:GOLD1!", "d": "Gold MCX" },
+                  { "s": "TVC:GOLD", "d": "Gold Global" },
+                  { "s": "TVC:DXY", "d": "US Dollar Index (DXY)" },
+                  { "s": "FX_IDC:USDINR", "d": "USD / INR" },
+                  { "s": "TVC:US2Y", "d": "US 2Y Bond Yield" },
+                  { "s": "TVC:US10Y", "d": "US 10Y Bond Yield" },
+                  { "s": "TVC:US30Y", "d": "US 30Y Bond Yield" },
+                  { "s": "TVC:UKOIL", "d": "Brent Crude" },
                   { "s": "SP:SPX", "d": "S&P 500" },
                   { "s": "NASDAQ:IXIC", "d": "Nasdaq" },
                   { "s": "TVC:DJI", "d": "Dow Jones" },
                   { "s": "TVC:NI225", "d": "Nikkei 225" }
-                ]
-              },
-              {
-                "title": "Macro",
-                "symbols": [
-                  { "s": "FX_IDC:USDINR", "d": "USD / INR" },
-                  { "s": "TVC:DXY", "d": "US Dollar Index" },
-                  { "s": "TVC:GOLD", "d": "Gold" },
-                  { "s": "TVC:UKOIL", "d": "Brent Crude" },
-                  { "s": "TVC:US10Y", "d": "US 10Y Yield" }
                 ]
               }
             ]
