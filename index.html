@@ -1,105 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Market Dashboard</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
+<!-- TradingView Widget BEGIN -->
+<div class="tradingview-widget-container">
+  <div class="tradingview-widget-container__widget"></div>
+  <div class="tradingview-widget-copyright">
+    <a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">
+      <span class="blue-text">Track all markets on TradingView</span>
+    </a>
+  </div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+  {
+  "colorTheme": "dark",
+  "dateRange": "1D",
+  "showChart": true,
+  "locale": "in",
+  "largeChartUrl": "",
+  "isTransparent": false,
+  "showSymbolLogo": true,
+  "showFloatingTooltip": false,
+  "width": "100%",
+  "height": "650",
+  "tabs": [
+    {
+      "title": "Benchmarks",
+      "symbols": [
+        { "s": "NSE:NIFTY", "d": "Nifty 50" },
+        { "s": "BSE:SENSEX", "d": "Sensex" },
+        { "s": "BSE:SNSX50", "d": "BSE Sensex 50" },
+        { "s": "TVC:VIX", "d": "CBOE VIX (Global)" },
+        { "s": "BSE:BANK", "d": "BSE Bankex" }
+      ],
+      "originalTitle": "Benchmarks"
+    },
+    {
+      "title": "BSE Sectors",
+      "symbols": [
+        { "s": "BSE:BANK", "d": "BSE Bankex" },
+        { "s": "BSE:IT", "d": "BSE IT" },
+        { "s": "BSE:AUTO", "d": "BSE Auto" },
+        { "s": "BSE:HC", "d": "BSE Healthcare" },
+        { "s": "BSE:FMCG", "d": "BSE FMCG" },
+        { "s": "BSE:METAL", "d": "BSE Metal" },
+        { "s": "BSE:OILGAS", "d": "BSE Oil & Gas" },
+        { "s": "BSE:ENERGY", "d": "BSE Energy" },
+        { "s": "BSE:POWER", "d": "BSE Power" },
+        { "s": "BSE:REALTY", "d": "BSE Realty" },
+        { "s": "BSE:CG", "d": "BSE Capital Goods" },
+        { "s": "BSE:CD", "d": "BSE Consumer Durables" },
+        { "s": "BSE:TECK", "d": "BSE TECk" },
+        { "s": "BSE:TELCOM", "d": "BSE Telecom" },
+        { "s": "BSE:INDSTR", "d": "BSE Industrials" },
+        { "s": "BSE:CONDIS", "d": "BSE Consumer Discretionary" }
+      ],
+      "originalTitle": "BSE Sectors"
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      padding: 16px;
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .header h1 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-    }
-    .header .subtitle {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .ticker-wrap {
-      margin-bottom: 16px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .pcr-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-    }
-    .pcr-info {
-      font-size: 0.85rem;
-      color: var(--text);
-    }
-    .pcr-info span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .pcr-links {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .pcr-btn {
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #0f172a;
-      background: var(--accent);
-      padding: 7px 12px;
-      border-radius: 8px;
-    }
-    .pcr-btn.secondary {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .card-title {
-      font-size
+  ]
+}
+  </script>
+</div>
+<!-- TradingView Widget END -->
