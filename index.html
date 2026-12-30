@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#131722">
   <title>Markets Overview</title>
   <style>
     * { box-sizing: border-box; }
@@ -13,6 +16,11 @@
       background-color: #131722;
       color: #d1d4dc;
       font-family: system-ui, -apple-system, sans-serif;
+    }
+    .ticker-wrap {
+      width: 100%;
+      border-bottom: 1px solid #2a2e39;
+      background: #131722;
     }
     .breadth-bar {
       padding: 10px 12px;
@@ -27,13 +35,23 @@
       flex-wrap: wrap;
       gap: 6px;
     }
-    .breadth-links a {
+    .breadth-links a, .view-btn, .reset-btn {
       color: #fff;
       background: #2962ff;
       text-decoration: none;
       font-size: 12px;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 4px;
+      border: none;
+      cursor: pointer;
+    }
+    .view-btn { background: #2a2e39; }
+    .view-btn.active { background: #2962ff; }
+    .quick-link { background: #363a45 !important; }
+    .reset-btn {
+      background: #ef5350;
+      padding: 4px 8px;
+      font-size: 11px;
     }
     .breadth-inputs {
       display: grid;
@@ -42,169 +60,4 @@
     }
     .breadth-inputs input {
       width: 100%;
-      padding: 5px 6px;
-      font-size: 12px;
-      background: #131722;
-      color: #fff;
-      border: 1px solid #363a45;
-      border-radius: 4px;
-    }
-    .breadth-stats {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 12px;
-      color: #9598a1;
-    }
-    .breadth-stats strong { color: #fff; }
-    .tradingview-widget-container {
-      width: 100%;
-      height: 900px;
-    }
-  </style>
-</head>
-<body>
-  <div class="breadth-bar">
-    <div class="breadth-links">
-      <a href="https://www.nseindia.com/option-chain" target="_blank" rel="noopener">NSE Option Chain</a>
-      <a href="https://web.sensibull.com/option-chain" target="_blank" rel="noopener">Sensibull PCR</a>
-      <a href="https://www.nseindia.com/historical/advances-declines" target="_blank" rel="noopener">NSE Adv / Dec</a>
-    </div>
-    <div class="breadth-inputs">
-      <input id="putOI" type="number" step="any" placeholder="Put OI">
-      <input id="callOI" type="number" step="any" placeholder="Call OI">
-      <input id="advCnt" type="number" step="any" placeholder="Advances">
-      <input id="decCnt" type="number" step="any" placeholder="Declines">
-    </div>
-    <div class="breadth-stats">
-      <span>PCR: <strong id="pcrVal">—</strong></span>
-      <span>A/D Ratio: <strong id="adRatioVal">—</strong></span>
-      <span>Net A-D &amp; Sentiment: <strong id="adNetVal">—</strong></span>
-    </div>
-  </div>
-
-  <!-- TradingView Widget BEGIN -->
-  <div class="tradingview-widget-container">
-    <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
-    {
-      "colorTheme": "dark",
-      "dateRange": "1D",
-      "showChart": true,
-      "locale": "in",
-      "isTransparent": true,
-      "showSymbolLogo": true,
-      "width": "100%",
-      "height": "900",
-      "tabs": [
-        {
-          "title": "Markets & Macro",
-          "symbols": [
-            { "s": "NSE:NIFTY", "d": "Nifty 50" },
-            { "s": "BSE:SENSEX", "d": "Sensex" },
-            { "s": "BSE:SNSX50", "d": "BSE Sensex 50" },
-            { "s": "BSE:SNXN30", "d": "BSE Sensex Next 30" },
-            { "s": "BSE:SML250", "d": "BSE 250 SmallCap" },
-            { "s": "NSE:NIFTY_MICROCAP250", "d": "Nifty MicroCap 250" },
-            { "s": "TVC:VIX", "d": "CBOE VIX (Global)" },
-            { "s": "NSE:INDIAVIX", "d": "India VIX" },
-            { "s": "FOREXCOM:SPXUSD", "d": "S&P 500" },
-            { "s": "FOREXCOM:NSXUSD", "d": "US 100" },
-            { "s": "TVC:DJI", "d": "Dow Jones" },
-            { "s": "TVC:UKX", "d": "FTSE 100" },
-            { "s": "NSE:BANKNIFTY", "d": "Bank Nifty" },
-            { "s": "NSE:CNXIT", "d": "Nifty IT" },
-            { "s": "NSE:CNXAUTO", "d": "Nifty Auto" },
-            { "s": "NSE:CNXPHARMA", "d": "Nifty Pharma" },
-            { "s": "MCX:GOLD1!", "d": "Gold MCX" },
-            { "s": "OANDA:XAUUSD", "d": "Gold Spot (USD)" },
-            { "s": "TVC:GOLD", "d": "Gold Global" },
-            { "s": "TVC:DXY", "d": "Dollar Index" },
-            { "s": "FX_IDC:USDINR", "d": "USD / INR" },
-            { "s": "TVC:US10Y", "d": "US 10Y Bond Yield" }
-          ],
-          "originalTitle": "Markets & Macro"
-        },
-        {
-          "title": "BSE Sectors",
-          "symbols": [
-            { "s": "BSE:BANK", "d": "BSE Bankex" },
-            { "s": "BSE:INSLDR", "d": "BSE Sector Leaders" },
-            { "s": "BSE:BSESER", "d": "BSE Services" },
-            { "s": "BSE:IT", "d": "BSE IT" },
-            { "s": "BSE:AUTO", "d": "BSE Auto" },
-            { "s": "BSE:HC", "d": "BSE Healthcare" },
-            { "s": "BSE:FMCG", "d": "BSE FMCG" },
-            { "s": "BSE:METAL", "d": "BSE Metal" },
-            { "s": "BSE:OILGAS", "d": "BSE Oil & Gas" },
-            { "s": "BSE:ENERGY", "d": "BSE Energy" },
-            { "s": "BSE:POWER", "d": "BSE Power" },
-            { "s": "BSE:REALTY", "d": "BSE Realty" },
-            { "s": "BSE:CG", "d": "BSE Capital Goods" },
-            { "s": "BSE:CD", "d": "BSE Consumer Durables" },
-            { "s": "BSE:TECK", "d": "BSE TECk" },
-            { "s": "BSE:TELCOM", "d": "BSE Telecom" },
-            { "s": "BSE:INDSTR", "d": "BSE Industrials" },
-            { "s": "BSE:CONDIS", "d": "BSE Consumer Discretionary" }
-          ],
-          "originalTitle": "BSE Sectors"
-        }
-      ]
-    }
-    </script>
-  </div>
-  <!-- TradingView Widget END -->
-
-  <script>
-    const ids = ["putOI", "callOI", "advCnt", "decCnt"];
-    const putOI = document.getElementById("putOI");
-    const callOI = document.getElementById("callOI");
-    const advCnt = document.getElementById("advCnt");
-    const decCnt = document.getElementById("decCnt");
-    const pcrVal = document.getElementById("pcrVal");
-    const adRatioVal = document.getElementById("adRatioVal");
-    const adNetVal = document.getElementById("adNetVal");
-
-    const saved = JSON.parse(localStorage.getItem("tv_breadth") || "{}");
-    ids.forEach(id => {
-      const el = document.getElementById(id);
-      if (saved[id] !== undefined) el.value = saved[id];
-      el.addEventListener("input", calcBreadth);
-    });
-
-    function calcBreadth() {
-      const p = parseFloat(putOI.value), c = parseFloat(callOI.value);
-      const a = parseFloat(advCnt.value), d = parseFloat(decCnt.value);
-      localStorage.setItem("tv_breadth", JSON.stringify({
-        putOI: putOI.value, callOI: callOI.value, advCnt: advCnt.value, decCnt: decCnt.value
-      }));
-
-      const pcr = (p > 0 && c > 0) ? p / c : null;
-      const adRatio = (a >= 0 && d > 0) ? a / d : null;
-
-      pcrVal.textContent = pcr !== null ? pcr.toFixed(2) : "—";
-      adRatioVal.textContent = adRatio !== null ? adRatio.toFixed(2) : "—";
-
-      let label = "—";
-      if (pcr !== null) {
-        if (pcr < 0.5) label = "Extreme Bearish (Bounce Risk)";
-        else if (pcr < 0.8) label = "Bearish";
-        else if (pcr <= 1.2) label = "Neutral";
-        else if (pcr <= 1.5) label = "Bullish";
-        else label = "Extreme Bullish (Pullback Risk)";
-      }
-
-      const hasAD = !isNaN(a) && !isNaN(d);
-      if (hasAD && pcr !== null) {
-        adNetVal.textContent = `${a - d >= 0 ? "+" : ""}${a - d} | ${label}`;
-      } else if (hasAD) {
-        adNetVal.textContent = `${a - d >= 0 ? "+" : ""}${a - d}`;
-      } else {
-        adNetVal.textContent = label;
-      }
-    }
-    calcBreadth();
-  </script>
-</body>
-</html>
+      padding: 5px 6
