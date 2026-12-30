@@ -5,19 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Markets Overview</title>
   <style>
+    * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100dvh;
       background-color: #131722;
+      color: #d1d4dc;
+      font-family: system-ui, -apple-system, sans-serif;
     }
+    .breadth-bar {
+      padding: 10px 12px;
+      background: #1e222d;
+      border-bottom: 1px solid #2a2e39;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .breadth-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .breadth-links a {
+      color: #fff;
+      background: #2962ff;
+      text-decoration: none;
+      font-size: 12px;
+      padding: 5px 9px;
+      border-radius: 4px;
+    }
+    .breadth-inputs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .breadth-inputs input {
+      width: 100%;
+      padding: 5px 6px;
+      font-size: 12px;
+      background: #131722;
+      color: #fff;
+      border: 1px solid #363a45;
+      border-radius: 4px;
+    }
+    .breadth-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: #9598a1;
+    }
+    .breadth-stats strong { color: #fff; }
     .tradingview-widget-container {
       width: 100%;
-      min-height: 100dvh;
+      min-height: calc(100dvh - 112px);
     }
   </style>
 </head>
 <body>
+  <div class="breadth-bar">
+    <div class="breadth-links">
+      <a href="https://www.nseindia.com/option-chain" target="_blank" rel="noopener">NSE Option Chain</a>
+      <a href="https://web.sensibull.com/option-chain" target="_blank" rel="noopener">Sensibull PCR</a>
+      <a href="https://www.nseindia.com/historical/advances-declines" target="_blank" rel="noopener">NSE Adv / Dec</a>
+    </div>
+    <div class="breadth-inputs">
+      <input id="putOI" type="number" step="any" placeholder="Put OI">
+      <input id="callOI" type="number" step="any" placeholder="Call OI">
+      <input id="advCnt" type="number" step="any" placeholder="Advances">
+      <input id="decCnt" type="number" step="any" placeholder="Declines">
+    </div>
+    <div class="breadth-stats">
+      <span>PCR: <strong id="pcrVal">—</strong></span>
+      <span>A/D Ratio: <strong id="adRatioVal">—</strong></span>
+      <span>Net A-D &amp; Sentiment: <strong id="adNetVal">—</strong></span>
+    </div>
+  </div>
+
   <!-- TradingView Widget BEGIN -->
   <div class="tradingview-widget-container">
     <div class="tradingview-widget-container__widget"></div>
@@ -33,72 +99,15 @@
       "height": "900",
       "tabs": [
         {
-          "title": "Benchmarks",
+          "title": "Markets & Macro",
           "symbols": [
             { "s": "NSE:NIFTY", "d": "Nifty 50" },
+            { "s": "NSE:GIFTNIFTY", "d": "GIFT Nifty" },
             { "s": "BSE:SENSEX", "d": "Sensex" },
             { "s": "BSE:SNSX50", "d": "BSE Sensex 50" },
             { "s": "BSE:SNXN30", "d": "BSE Sensex Next 30" },
-            { "s": "BSE:BANK", "d": "BSE Bankex" },
             { "s": "TVC:VIX", "d": "CBOE VIX (Global)" },
-            { "s": "NSE:INDIAVIX", "d": "India VIX" }
-          ],
-          "originalTitle": "Benchmarks"
-        },
-        {
-          "title": "BSE Sectors",
-          "symbols": [
-            { "s": "BSE:BANK", "d": "BSE Bankex" },
-            { "s": "BSE:INSLDR", "d": "BSE Sector Leaders" },
-            { "s": "BSE:BSESER", "d": "BSE Services" },
-            { "s": "BSE:IT", "d": "BSE IT" },
-            { "s": "BSE:AUTO", "d": "BSE Auto" },
-            { "s": "BSE:HC", "d": "BSE Healthcare" },
-            { "s": "BSE:FMCG", "d": "BSE FMCG" },
-            { "s": "BSE:METAL", "d": "BSE Metal" },
-            { "s": "BSE:OILGAS", "d": "BSE Oil & Gas" },
-            { "s": "BSE:ENERGY", "d": "BSE Energy" },
-            { "s": "BSE:POWER", "d": "BSE Power" },
-            { "s": "BSE:REALTY", "d": "BSE Realty" },
-            { "s": "BSE:CG", "d": "BSE Capital Goods" },
-            { "s": "BSE:CD", "d": "BSE Consumer Durables" },
-            { "s": "BSE:TECK", "d": "BSE TECk" },
-            { "s": "BSE:TELCOM", "d": "BSE Telecom" },
-            { "s": "BSE:INDSTR", "d": "BSE Industrials" },
-            { "s": "BSE:CONDIS", "d": "BSE Consumer Discretionary" }
-          ],
-          "originalTitle": "BSE Sectors"
-        },
-        {
-          "title": "Global & NSE",
-          "symbols": [
+            { "s": "NSE:INDIAVIX", "d": "India VIX" },
             { "s": "FOREXCOM:SPXUSD", "d": "S&P 500" },
             { "s": "FOREXCOM:NSXUSD", "d": "US 100" },
-            { "s": "TVC:DJI", "d": "Dow Jones" },
-            { "s": "TVC:UKX", "d": "FTSE 100" },
-            { "s": "NSE:BANKNIFTY", "d": "Bank Nifty" },
-            { "s": "NSE:CNXIT", "d": "Nifty IT" },
-            { "s": "NSE:CNXAUTO", "d": "Nifty Auto" },
-            { "s": "NSE:CNXPHARMA", "d": "Nifty Pharma" }
-          ],
-          "originalTitle": "Global & NSE"
-        },
-        {
-          "title": "Gold, FX & Bonds",
-          "symbols": [
-            { "s": "MCX:GOLD1!", "d": "Gold MCX" },
-            { "s": "OANDA:XAUUSD", "d": "Gold Spot (USD)" },
-            { "s": "TVC:GOLD", "d": "Gold Global" },
-            { "s": "TVC:DXY", "d": "Dollar Index" },
-            { "s": "FX_IDC:USDINR", "d": "USD / INR" },
-            { "s": "TVC:US10Y", "d": "US 10Y Bond Yield" }
-          ],
-          "originalTitle": "Gold, FX & Bonds"
-        }
-      ]
-    }
-    </script>
-  </div>
-  <!-- TradingView Widget END -->
-</body>
-</html>
+            { "s": "TVC:DJI",
