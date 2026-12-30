@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#131722">
   <title>Markets Overview</title>
   <style>
@@ -13,14 +12,9 @@
       margin: 0;
       padding: 0;
       min-height: 100dvh;
-      background-color: #131722;
+      background: #131722;
       color: #d1d4dc;
       font-family: system-ui, -apple-system, sans-serif;
-    }
-    .ticker-wrap {
-      width: 100%;
-      border-bottom: 1px solid #2a2e39;
-      background: #131722;
     }
     .breadth-bar {
       padding: 10px 12px;
@@ -30,11 +24,7 @@
       flex-direction: column;
       gap: 8px;
     }
-    .breadth-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .breadth-links { display: flex; flex-wrap: wrap; gap: 6px; }
     .breadth-links a, .view-btn, .reset-btn {
       color: #fff;
       background: #2962ff;
@@ -42,22 +32,14 @@
       font-size: 12px;
       padding: 5px 10px;
       border-radius: 4px;
-      border: none;
+      border: 0;
       cursor: pointer;
     }
     .view-btn { background: #2a2e39; }
     .view-btn.active { background: #2962ff; }
     .quick-link { background: #363a45 !important; }
-    .reset-btn {
-      background: #ef5350;
-      padding: 4px 8px;
-      font-size: 11px;
-    }
-    .breadth-inputs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
+    .reset-btn { background: #ef5350; padding: 4px 8px; font-size: 11px; }
+    .breadth-inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .breadth-inputs input {
       width: 100%;
       padding: 5px 6px;
@@ -67,79 +49,32 @@
       border: 1px solid #363a45;
       border-radius: 4px;
     }
-    .breadth-stats {
+    .breadth-stats, .meta-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
       gap: 6px;
       font-size: 12px;
       color: #9598a1;
     }
+    .meta-row { font-size: 11px; color: #787b86; }
     .breadth-stats strong { color: #fff; }
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: #787b86;
-    }
-    .tradingview-widget-container {
-      width: 100%;
-      height: 900px;
-    }
-    #sentimentView {
-      display: none;
-      padding: 12px;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .tradingview-widget-container { width: 100%; height: 900px; }
+    #sentimentView { display: none; padding: 12px; flex-direction: column; gap: 14px; }
     .sentiment-card {
       background: #1e222d;
       border: 1px solid #2a2e39;
       border-radius: 6px;
       padding: 12px;
     }
-    .sentiment-card h3 {
-      margin: 0 0 8px 0;
-      font-size: 14px;
-      color: #fff;
-    }
-    .gauge-box {
-      width: 100%;
-      height: 400px;
-    }
+    .sentiment-card h3 { margin: 0 0 8px; font-size: 14px; color: #fff; }
   </style>
 </head>
 <body>
-  <!-- Scrolling Ticker Tape -->
-  <div class="ticker-wrap">
-    <div class="tradingview-widget-container" style="height: 46px;">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-      {
-        "symbols": [
-          { "proName": "BSE:SENSEX", "title": "Sensex" },
-          { "proName": "BSE:SML250", "title": "SmallCap 250" },
-          { "proName": "TVC:UKOIL", "title": "Brent Crude" },
-          { "proName": "OANDA:XAUUSD", "title": "Gold Spot" },
-          { "proName": "FX_IDC:USDINR", "title": "USD/INR" }
-        ],
-        "showSymbolLogo": true,
-        "isTransparent": true,
-        "displayMode": "adaptive",
-        "colorTheme": "dark",
-        "locale": "in"
-      }
-      </script>
-    </div>
-  </div>
-
-  <!-- Top Controls & Breadth Bar -->
   <div class="breadth-bar">
     <div class="breadth-links">
-      <button class="view-btn active" id="btnMarkets" onclick="switchView('markets')">Markets &amp; Sectors</button>
-      <button class="view-btn" id="btnSentiment" onclick="switchView('sentiment')">Market Sentiment</button>
+      <button class="view-btn active" id="btnMarkets" type="button" onclick="switchView('markets')">Markets &amp; Sectors</button>
+      <button class="view-btn" id="btnSentiment" type="button" onclick="switchView('sentiment')">Market Sentiment</button>
       <a href="https://www.nseindia.com/option-chain" target="_blank" rel="noopener">NSE Option Chain</a>
       <a href="https://web.sensibull.com/option-chain" target="_blank" rel="noopener">Sensibull PCR</a>
       <a href="https://www.nseindia.com/historical/advances-declines" target="_blank" rel="noopener">NSE Adv / Dec</a>
@@ -167,7 +102,6 @@
     </div>
   </div>
 
-  <!-- Markets & Sectors View (2 Tabs inside TradingView) -->
   <div id="marketsView">
     <div class="tradingview-widget-container">
       <div class="tradingview-widget-container__widget"></div>
@@ -236,182 +170,88 @@
     </div>
   </div>
 
-  <!-- Market Sentiment View -->
   <div id="sentimentView">
-    <div class="sentiment-card">
-      <h3>Sensex — Technical Sentiment (1D)</h3>
-      <div class="gauge-box">
-        <div class="tradingview-widget-container" style="height: 400px;">
-          <div class="tradingview-widget-container__widget"></div>
-          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
-          {
-            "interval": "1D",
-            "width": "100%",
-            "isTransparent": true,
-            "height": "400",
-            "symbol": "BSE:SENSEX",
-            "showIntervalTabs": true,
-            "displayMode": "single",
-            "locale": "in",
-            "colorTheme": "dark"
-          }
-          </script>
-        </div>
-      </div>
-    </div>
-
-    <div class="sentiment-card">
-      <h3>Brent Crude (UKOIL) — Technical Sentiment (1D)</h3>
-      <div class="gauge-box">
-        <div class="tradingview-widget-container" style="height: 400px;">
-          <div class="tradingview-widget-container__widget"></div>
-          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
-          {
-            "interval": "1D",
-            "width": "100%",
-            "isTransparent": true,
-            "height": "400",
-            "symbol": "TVC:UKOIL",
-            "showIntervalTabs": true,
-            "displayMode": "single",
-            "locale": "in",
-            "colorTheme": "dark"
-          }
-          </script>
-        </div>
-      </div>
-    </div>
-
-    <div class="sentiment-card">
-      <h3>Dollar Index (DXY) — Technical Sentiment (1D)</h3>
-      <div class="gauge-box">
-        <div class="tradingview-widget-container" style="height: 400px;">
-          <div class="tradingview-widget-container__widget"></div>
-          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
-          {
-            "interval": "1D",
-            "width": "100%",
-            "isTransparent": true,
-            "height": "400",
-            "symbol": "TVC:DXY",
-            "showIntervalTabs": true,
-            "displayMode": "single",
-            "locale": "in",
-            "colorTheme": "dark"
-          }
-          </script>
-        </div>
-      </div>
-    </div>
-
-    <div class="sentiment-card">
-      <h3>Gold Spot (XAUUSD) — Technical Sentiment (1D)</h3>
-      <div class="gauge-box">
-        <div class="tradingview-widget-container" style="height: 400px;">
-          <div class="tradingview-widget-container__widget"></div>
-          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
-          {
-            "interval": "1D",
-            "width": "100%",
-            "isTransparent": true,
-            "height": "400",
-            "symbol": "OANDA:XAUUSD",
-            "showIntervalTabs": true,
-            "displayMode": "single",
-            "locale": "in",
-            "colorTheme": "dark"
-          }
-          </script>
-        </div>
-      </div>
-    </div>
+    <div id="gaugeList"></div>
   </div>
 
   <script>
+    let gaugesLoaded = false;
+    function loadGauges() {
+      if (gaugesLoaded) return;
+      gaugesLoaded = true;
+      const items = [
+        ["Sensex — Technical Sentiment (1D)", "BSE:SENSEX"],
+        ["Brent Crude (UKOIL) — Technical Sentiment (1D)", "TVC:UKOIL"],
+        ["Dollar Index (DXY) — Technical Sentiment (1D)", "TVC:DXY"],
+        ["Gold Spot (XAUUSD) — Technical Sentiment (1D)", "OANDA:XAUUSD"]
+      ];
+      const host = document.getElementById("gaugeList");
+      items.forEach(([title, symbol]) => {
+        const card = document.createElement("div");
+        card.className = "sentiment-card";
+        card.innerHTML = `<h3>${title}</h3><div class="tradingview-widget-container" style="height:400px;"><div class="tradingview-widget-container__widget"></div></div>`;
+        const s = document.createElement("script");
+        s.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
+        s.async = true;
+        s.textContent = JSON.stringify({
+          interval: "1D", width: "100%", isTransparent: true, height: "400",
+          symbol, showIntervalTabs: true, displayMode: "single", locale: "in", colorTheme: "dark"
+        });
+        card.querySelector(".tradingview-widget-container").appendChild(s);
+        host.appendChild(card);
+      });
+    }
+
     function switchView(view) {
       const isMarkets = view === "markets";
       document.getElementById("marketsView").style.display = isMarkets ? "block" : "none";
       document.getElementById("sentimentView").style.display = isMarkets ? "none" : "flex";
       document.getElementById("btnMarkets").classList.toggle("active", isMarkets);
       document.getElementById("btnSentiment").classList.toggle("active", !isMarkets);
+      if (!isMarkets) loadGauges();
     }
 
     const ids = ["putOI", "callOI", "advCnt", "decCnt"];
-    const putOI = document.getElementById("putOI");
-    const callOI = document.getElementById("callOI");
-    const advCnt = document.getElementById("advCnt");
-    const decCnt = document.getElementById("decCnt");
-    const pcrVal = document.getElementById("pcrVal");
-    const adRatioVal = document.getElementById("adRatioVal");
-    const adNetVal = document.getElementById("adNetVal");
-    const lastUpdated = document.getElementById("lastUpdated");
-
-    function formatStamp(d) {
-      const pad = n => String(n).padStart(2, "0");
-      return `${pad(d.getDate())} ${pad(d.getMonth() + 1)} ${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    }
-
+    const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
     const saved = JSON.parse(localStorage.getItem("tv_breadth") || "{}");
     ids.forEach(id => {
-      const el = document.getElementById(id);
-      if (saved[id] !== undefined) el.value = saved[id];
-      el.addEventListener("input", () => calcBreadth(true));
+      if (saved[id] !== undefined) els[id].value = saved[id];
+      els[id].addEventListener("input", () => calcBreadth(true));
     });
     if (saved.updatedAt) lastUpdated.textContent = `Updated: ${saved.updatedAt}`;
 
+    function fmt(d) {
+      const p = n => String(n).padStart(2, "0");
+      return `${p(d.getDate())} ${p(d.getMonth() + 1)} ${d.getFullYear()}, ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
     function calcBreadth(updateTime = false) {
-      const p = parseFloat(putOI.value), c = parseFloat(callOI.value);
-      const a = parseFloat(advCnt.value), d = parseFloat(decCnt.value);
-      const updatedAt = updateTime ? formatStamp(new Date()) : (saved.updatedAt || "");
-
-      if (updateTime) {
-        saved.updatedAt = updatedAt;
-        lastUpdated.textContent = `Updated: ${updatedAt}`;
-      }
-
+      const p = parseFloat(els.putOI.value), c = parseFloat(els.callOI.value);
+      const a = parseFloat(els.advCnt.value), d = parseFloat(els.decCnt.value);
+      const updatedAt = updateTime ? fmt(new Date()) : (saved.updatedAt || "");
+      if (updateTime) { saved.updatedAt = updatedAt; lastUpdated.textContent = `Updated: ${updatedAt}`; }
       localStorage.setItem("tv_breadth", JSON.stringify({
-        putOI: putOI.value,
-        callOI: callOI.value,
-        advCnt: advCnt.value,
-        decCnt: decCnt.value,
-        updatedAt
+        putOI: els.putOI.value, callOI: els.callOI.value, advCnt: els.advCnt.value, decCnt: els.decCnt.value, updatedAt
       }));
-
       const pcr = (p > 0 && c > 0) ? p / c : null;
       const adRatio = (a >= 0 && d > 0) ? a / d : null;
-
       pcrVal.textContent = pcr !== null ? pcr.toFixed(2) : "—";
       adRatioVal.textContent = adRatio !== null ? adRatio.toFixed(2) : "—";
-
       let label = "—";
       if (pcr !== null) {
-        if (pcr < 0.5) label = "Extreme Bearish (Bounce Risk)";
-        else if (pcr < 0.8) label = "Bearish";
-        else if (pcr <= 1.2) label = "Neutral";
-        else if (pcr <= 1.5) label = "Bullish";
-        else label = "Extreme Bullish (Pullback Risk)";
+        label = pcr < 0.5 ? "Extreme Bearish (Bounce Risk)" : pcr < 0.8 ? "Bearish" : pcr <= 1.2 ? "Neutral" : pcr <= 1.5 ? "Bullish" : "Extreme Bullish (Pullback Risk)";
       }
-
       const hasAD = !isNaN(a) && !isNaN(d);
-      if (hasAD && pcr !== null) {
-        adNetVal.textContent = `${a - d >= 0 ? "+" : ""}${a - d} | ${label}`;
-      } else if (hasAD) {
-        adNetVal.textContent = `${a - d >= 0 ? "+" : ""}${a - d}`;
-      } else {
-        adNetVal.textContent = label;
-      }
+      adNetVal.textContent = (hasAD && pcr !== null) ? `${a - d >= 0 ? "+" : ""}${a - d} | ${label}` : hasAD ? `${a - d >= 0 ? "+" : ""}${a - d}` : label;
     }
 
     function resetBreadth() {
-      ids.forEach(id => { document.getElementById(id).value = ""; });
+      ids.forEach(id => { els[id].value = ""; });
       saved.updatedAt = "";
       localStorage.removeItem("tv_breadth");
       lastUpdated.textContent = "Updated: —";
-      pcrVal.textContent = "—";
-      adRatioVal.textContent = "—";
-      adNetVal.textContent = "—";
+      pcrVal.textContent = adRatioVal.textContent = adNetVal.textContent = "—";
     }
-
     calcBreadth(false);
   </script>
 </body>
